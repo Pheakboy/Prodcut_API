@@ -4,29 +4,175 @@
     <meta charset="UTF-8" />
     <title>Simple Product Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --muted: #6b7280;
+        --accent: linear-gradient(90deg,#06b6d4,#3b82f6);
+      }
+      body { 
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      
+      /* Dark mode styles */
+      .dark-mode { 
+        background: #0f172a !important; 
+        color: #e2e8f0 !important; 
+      }
+      .dark-mode .card { 
+        background: #1e293b !important;
+        border-color: #334155 !important;
+      }
+      .dark-mode h1,
+      .dark-mode h2,
+      .dark-mode h3 {
+        color: #f1f5f9 !important;
+      }
+      .dark-mode p {
+        color: #94a3b8 !important;
+      }
+      
+      /* Input fields in dark mode */
+      .dark-mode input[type="text"],
+      .dark-mode input[type="number"],
+      .dark-mode input[type="file"] {
+        background: #1e293b !important;
+        color: #e2e8f0 !important;
+        border-color: #475569 !important;
+      }
+      .dark-mode input::placeholder {
+        color: #64748b !important;
+      }
+      
+      /* Table dark mode */
+      .dark-mode table {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+      }
+      .dark-mode thead {
+        background: #334155 !important;
+      }
+      .dark-mode th,
+      .dark-mode td {
+        border-color: #475569 !important;
+        color: #e2e8f0 !important;
+      }
+      .dark-mode tr:hover {
+        background: #334155 !important;
+      }
+      
+      /* Buttons in dark mode */
+      .dark-mode .toolbar-btn {
+        background: #334155 !important;
+        color: #e2e8f0 !important;
+        border-color: #475569 !important;
+      }
+      .dark-mode #darkToggle {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+      }
+      
+      /* Preview container in dark mode */
+      .dark-mode #previewContainer {
+        background: #334155 !important;
+        border-color: #475569 !important;
+      }
+      
+      .toolbar-btn { 
+        padding: .45rem .65rem; 
+        border-radius: .5rem;
+        transition: background-color 0.2s;
+      }
+      .toast { 
+        position: fixed; 
+        right: 1rem; 
+        bottom: 1rem; 
+        background: rgba(2,6,23,0.85); 
+        color: #fff; 
+        padding: .5rem 1rem; 
+        border-radius: .5rem; 
+        box-shadow: 0 6px 18px rgba(2,6,23,0.6); 
+        transform: translateY(8px); 
+        opacity: 0; 
+        transition: all .25s ease; 
+      }
+      .toast.show { 
+        opacity: 1; 
+        transform: translateY(0); 
+      }
+    </style>
   </head>
 
   <body class="bg-gray-100 p-6">
-    <h1 class="text-2xl font-bold mb-4">Product Admin</h1>
-    <div class="bg-white p-4 shadow rounded">
-      <input
-        type="text"
-        id="title"
-        placeholder="Title"
-        class="border p-1 mr-2"
-      />
-      <input
-        type="number"
-        id="price"
-        placeholder="Price"
-        class="border p-1 mr-2"
-      />
-      <button id="addBtn" class="bg-blue-500 text-white px-4 py-1 rounded">
-        Add
-      </button>
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h1 class="text-3xl font-extrabold mb-1">Product Admin</h1>
+          <p class="text-sm text-gray-600">Manage products quickly — add, edit, duplicate and export with ease.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="exportBtn" class="toolbar-btn bg-gradient-to-r from-teal-400 to-blue-500 text-white">Export JSON</button>
+          <label class="toolbar-btn bg-white border cursor-pointer">
+            <input id="importInput" type="file" accept="application/json" class="hidden" />
+            Import
+          </label>
+          <button id="darkToggle" class="toolbar-btn bg-gray-800 text-white">Dark</button>
+        </div>
+      </div>
+    <div class="card bg-white p-4 shadow rounded space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2">
+        <input
+          type="text"
+          id="title"
+          placeholder="Title"
+          class="border p-2 rounded w-full sm:w-1/3 mr-0 sm:mr-2"
+        />
+        <input
+          type="number"
+          id="price"
+          placeholder="Price"
+          class="border p-2 rounded w-full sm:w-1/6 mr-0 sm:mr-2 mt-2 sm:mt-0"
+        />
+        <input
+          type="text"
+          id="image"
+          placeholder="Image URL (optional)"
+          class="border p-2 rounded w-full sm:w-1/3 mr-0 sm:mr-2 mt-2 sm:mt-0"
+        />
+        <button
+          id="addBtn"
+          class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded mt-2 sm:mt-0"
+        >
+          Add
+        </button>
+      </div>
+      <div class="flex items-center gap-4">
+        <div
+          class="w-16 h-16 bg-gray-50 rounded overflow-hidden border"
+          id="previewContainer"
+        >
+          <img
+            id="preview"
+            src=""
+            alt="preview"
+            class="w-full h-full object-cover hidden"
+          />
+        </div>
+        <input
+          id="search"
+          type="text"
+          placeholder="Search products..."
+          class="border p-2 rounded flex-1"
+        />
+      </div>
     </div>
 
-    <table class="min-w-full bg-white border mb-6">
+    <table class="min-w-full bg-white border mb-6 rounded-lg overflow-hidden shadow-sm table-row-hover card">
       <thead class="bg-gray-200">
         <tr>
           <th class="py-2 px-4 border">ID</th>
