@@ -9,8 +9,13 @@ Check out the live demo here:
 
 ## 📌 Features
 - Fetch products from an API  
-- Display product details dynamically  
-- Simple and clean UI  
+- Display product details dynamically 
+- Simple and clean UI
+- CRUD Operations
+- Search Product
+- Export Data
+- Import Data to the table list
+- Change Theme Dark or Light mode
 
 ## 📂 Technologies Used
 - HTML  
